@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    
+    <!-- Bootstrap CSS for styling and responsive design -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons for social media and UI icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        /* ===== CSS VARIABLES FOR THEME COLORS ===== */
+        /* Light theme colors (default) */
+        :root {
+            --primary-color: #667eea;        /* Main purple color */
+            --secondary-color: #764ba2;      /* Secondary purple shade */
+            --bg-color: #f4f4f4;             /* Light background */
+            --card-bg: #ffffff;              /* White card background */
+            --text-color: #333333;           /* Dark text for light mode */
+            --text-muted: #666666;           /* Muted text color */
+            --border-color: #e0e0e0;         /* Light border color */
+            --navbar-bg: #ffffff;            /* White navbar */
+            --navbar-text: #333333;          /* Dark text in navbar */
+        }
+
+        /* Dark theme colors */
+        [data-theme="dark"] {
+            --primary-color: #667eea;        /* Same primary color */
+            --secondary-color: #764ba2;      /* Same secondary color */
+            --bg-color: #1a1a1a;             /* Dark background */
+            --card-bg: #2d2d2d;              /* Dark card background */
+            --text-color: #f0f0f0;           /* Light text for dark mode */
+            --text-muted: #cccccc;           /* Lighter muted text */
+            --border-color: #404040;         /* Dark border */
+            --navbar-bg: #2d2d2d;            /* Dark navbar */
+            --navbar-text: #f0f0f0;          /* Light navbar text */
+        }
+
+        /* ===== GENERAL BODY STYLING ===== */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color) !important;
+            color: var(--text-color) !important;
+            padding-top: 76px;  /* Space for fixed navbar */
+            transition: all 0.3s ease;  /* Smooth theme transition */
+        }
+
+        /* Make all headings use theme text color */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--text-color) !important;
+        }
+
+        /* Make all text elements use theme color */
+        p, li, span, div {
+            color: var(--text-color) !important;
+        }
+
+        /* ===== NAVIGATION BAR STYLING ===== */
+        .navbar {
+            background-color: var(--navbar-bg) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);  /* Subtle shadow */
+            padding: 1rem 0;
+        }
+
+        /* Portfolio brand name in navbar */
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+
+        /* Navigation links styling */
+        .nav-link {
+            color: var(--navbar-text) !important;
+            font-weight: 500;
+            margin: 0 10px;
+        }
+
+        /* Nav link hover and active states */
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+
+        /* Mobile menu toggle button */
+        .navbar-toggler {
+            border-color: var(--primary-color);
+        }
+
+        /* Custom color for hamburger icon */
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(102, 126, 234, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* ===== THEME TOGGLE BUTTON ===== */
+        .theme-toggle-nav {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color) !important;
+            border-radius: 50%;  /* Make it circular */
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* Theme button hover effect */
+        .theme-toggle-nav:hover {
+            background: var(--primary-color);
+            color: white !important;
+            transform: rotate(180deg);  /* Rotate on hover */
+        }
+
+        .theme-toggle-nav i {
+            color: inherit !important;
+        }
+
+        /* ===== PROFILE/HERO SECTION ===== */
+        .profile-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white !important;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        /* All text in profile section should be white */
+        .profile-section * {
+            color: white !important;
+        }
+
+        /* Profile image styling */
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;  /* Make it circular */
+            border: 5px solid white;
+            object-fit: cover;  /* Maintain aspect ratio */
+            animation: fadeInDown 1s ease;  /* Entry animation */
+        }
+
+        /* ===== ANIMATIONS ===== */
+        /* Fade in from top animation */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Fade in from bottom animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== CARD STYLING ===== */
+        .custom-card {
+            background: var(--card-bg) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        /* All text in cards uses theme color */
+        .custom-card * {
+            color: var(--text-color) !important;
+        }
+
+        /* Card hover effect - lifts up */
+        .custom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Muted text styling */
+        .text-muted {
+            color: var(--text-muted) !important;
+            opacity: 0.8;
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            color: var(--primary-color) !important;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        /* ===== EDUCATION & EXPERIENCE CARDS ===== */
+        .qualification-card, .experience-card {
+            background: var(--card-bg) !important;
+            border-left: 4px solid var(--primary-color) !important;  /* Left accent border */
+            transition: all 0.3s ease;
+        }
+
+        /* Hover effect - border grows and card slides right */
+        .qualification-card:hover, .experience-card:hover {
+            border-left-width: 8px !important;
+            transform: translateX(5px);
+        }
+
+        /* Year badge styling */
+        .year-badge {
+            background: var(--primary-color) !important;
+            color: white !important;
+            padding: 5px 15px;
+            border-radius: 20px;  /* Rounded pill shape */
+            display: inline-block;
+        }
+
+        /* ===== PROJECT CARDS ===== */
+        .project-card {
+            cursor: pointer;  /* Show it's clickable */
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* Project images */
+        .project-card img {
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        /* Image zoom effect on hover */
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Technology tags on project cards */
+        .tag {
+            background: var(--primary-color) !important;
+            color: white !important;
+            padding: 5px 12px;
+            border-radius: 20px;  /* Rounded pill shape */
+            font-size: 0.85em;
+            margin: 3px;
+        }
+
+        /* ===== MODAL (PROJECT DETAILS POPUP) ===== */
+        .modal-content {
+            background-color: var(--card-bg) !important;
+            color: var(--text-color) !important;
+            border: 1px solid var(--border-color) !important;
+        }
+
+        /* All text in modal uses theme color */
+        .modal-content * {
+            color: var(--text-color) !important;
+        }
+
+        /* Modal header with accent border */
+        .modal-header {
+            border-bottom: 2px solid var(--primary-color) !important;
+        }
+
+        /* Close button styling for dark mode */
+        .btn-close {
+            filter: var(--bs-btn-close-filter, none);
+        }
+
+        [data-theme="dark"] .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        /* ===== CERTIFICATE CARDS ===== */
+        .certificate-card {
+            background: var(--card-bg) !important;
+            border-left: 4px solid var(--primary-color) !important;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .certificate-card * {
+            color: var(--text-color) !important;
+        }
+
+        /* Hover effect - slides right */
+        .certificate-card:hover {
+            transform: translateX(5px);
+        }
+
+        /* ===== FOOTER STYLING ===== */
+        footer {
+            background: var(--card-bg) !important;
+            border-top: 3px solid var(--primary-color);
+        }
+
+        footer * {
+            color: var(--text-color) !important;
+        }
+
+        /* ===== SOCIAL MEDIA LINKS ===== */
+        .social-link {
+            font-size: 2rem;
+            color: var(--primary-color) !important;
+            transition: all 0.3s ease;
+        }
+
+        /* Social icon hover effect */
+        .social-link:hover {
+            color: var(--secondary-color) !important;
+            transform: scale(1.2);  /* Grow on hover */
+        }
+
+        /* ===== CV DOWNLOAD BUTTON ===== */
+        .btn-download {
+            background: white !important;
+            color: var(--primary-color) !important;
+            border: 2px solid white !important;
+            padding: 12px 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        /* Download button hover effect */
+        .btn-download:hover {
+            background: var(--primary-color) !important;
+            color: white !important;
+            transform: scale(1.05);
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        /* Initial state - hidden */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        /* Visible state - shown */
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== SMOOTH SCROLLING ===== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Dark mode text fixes */
+        [data-theme="dark"] ul li {
+            color: var(--text-color) !important;
+        }
+
+        [data-theme="dark"] strong {
+            color: var(--text-color) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVIGATION BAR ===== -->
+    <!-- Fixed navbar that stays at top when scrolling -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <!-- Brand/Logo - Change "My Portfolio" to your name -->
+            <a class="navbar-brand" href="#home">My Portfolio</a>
+            
+            <!-- Mobile menu toggle button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navigation menu items -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <!-- Menu links - each href matches a section ID below -->
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#education">Education</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experience">Experience</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#certificates">Certificates</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <!-- Theme toggle button -->
+                    <li class="nav-item ms-3">
+                        <button class="theme-toggle-nav" id="themeToggleBtn">
+                            <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== PROFILE/HERO SECTION ===== -->
+    <!-- Top section with your photo and basic info -->
+    <div class="profile-section" id="home">
+        <div class="container">
+            <!-- Profile Image - Replace with your photo URL -->
+            <img src="Iresh_Profile.jpg" alt="Profile Picture" class="profile-img mb-3">
+            
+            <!-- Your Name - CUSTOMIZE THIS -->
+            <h1 class="display-4 fw-bold mb-2">IRESH THARINDU</h1>
+            
+            <!-- Your Title/Role - CUSTOMIZE THIS -->
+            <p class="lead fs-4 mb-3">🎓 Software Developer | Data Scientist</p>
+            
+            <!-- Contact Details - CUSTOMIZE THESE -->
+            <div class="profile-details">
+                <p class="mb-1"><i class="bi bi-envelope-fill me-2"></i>ireshmeconi@gmail.com</p>
+                <p class="mb-1"><i class="bi bi-telephone-fill me-2"></i>+94 77 53 65 273</p>
+                <p class="mb-4"><i class="bi bi-geo-alt-fill me-2"></i>Matara, Sri Lanka</p>
+            </div>
+            
+            <!-- CV Download Button - Add your CV file path -->
+            <div class="cv-download">
+                <a href="your-cv.pdf" download class="btn btn-download btn-lg">
+                    <i class="bi bi-download me-2"></i>Download My CV
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT CONTAINER ===== -->
+    <div class="container my-5">
+        
+        <!-- ===== EDUCATION SECTION ===== -->
+        <section id="education" class="mb-5 fade-in">
+            <h2 class="section-title display-6 fw-bold">
+                <i class="bi bi-mortarboard-fill me-2"></i>Academic Qualifications
+            </h2>
+            <div class="row g-4">
+                <!-- Education Item 1 - CUSTOMIZE THIS -->
+                <div class="col-12">
+                    <div class="card qualification-card custom-card p-4">
+                        <!-- Year range -->
+                        <span class="year-badge mb-3">2020 - 2024</span>
+                        <!-- Degree name -->
+                        <h3 class="h4 fw-bold">Bachelor of Science in Computer Science</h3>
+                        <!-- University name -->
+                        <p class="text-muted mb-2">University Name, Sri Lanka</p>
+                        <!-- Additional details -->
+                        <p class="mb-0">GPA: 3.8/4.0 | First Class Honours</p>
+                    </div>
+                </div>
+                
+                <!-- Education Item 2 - CUSTOMIZE THIS -->
+                <div class="col-12">
+                    <div class="card qualification-card custom-card p-4">
+                        <span class="year-badge mb-3">2018 - 2020</span>
+                        <h3 class="h4 fw-bold">Advanced Level - Physical Science</h3>
+                        <p class="text-muted mb-2">School Name, Sri Lanka</p>
+                        <p class="mb-0">Results: A, A, B</p>
+                    </div>
+                </div>
+
+                <!-- Education Item 3 - CUSTOMIZE THIS -->
+                <div class="col-12">
+                    <div class="card qualification-card custom-card p-4">
+                        <span class="year-badge mb-3">2018 - 2020</span>
+                        <h3 class="h4 fw-bold">Advanced Level - Physical Science</h3>
+                        <p class="text-muted mb-2">School Name, Sri Lanka</p>
+                        <p class="mb-0">Results: A, A, B</p>
+                    </div>
+                </div>
+                
+                <!-- ADD MORE EDUCATION ITEMS BY COPYING THE ABOVE BLOCK -->
+            </div>
+        </section>
+
+        <!-- ===== EXPERIENCE SECTION ===== -->
+        <section id="experience" class="mb-5 fade-in">
+            <h2 class="section-title display-6 fw-bold">
+                <i class="bi bi-briefcase-fill me-2"></i>Industrial Experience
+            </h2>
+            <div class="row g-4">
+                <!-- Experience Item 1 - CUSTOMIZE THIS -->
+                <div class="col-12">
+                    <div class="card experience-card custom-card p-4">
+                        <!-- Employment dates -->
+                        <span class="year-badge mb-3">2023 - Present</span>
+                        <!-- Job title -->
+                        <h3 class="h4 fw-bold">Software Engineer</h3>
+                        <!-- Company and location -->
+                        <p class="text-muted mb-2"><strong>Company Name</strong> - Colombo, Sri Lanka</p>
+                        <!-- Job responsibilities - add as many as needed -->
+                        <ul class="mb-0">
+                            <li>Developed full-stack web applications using React and Node.js</li>
+                            <li>Collaborated with cross-functional teams to deliver projects on time</li>
+                            <li>Improved application performance by 40%</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Experience Item 2 - CUSTOMIZE THIS -->
+                <div class="col-12">
+                    <div class="card experience-card custom-card p-4">
+                        <span class="year-badge mb-3">2022 - 2023</span>
+                        <h3 class="h4 fw-bold">Junior Developer (Intern)</h3>
+                        <p class="text-muted mb-2"><strong>Tech Company</strong> - Remote</p>
+                        <ul class="mb-0">
+                            <li>Assisted in building responsive web interfaces</li>
+                            <li>Fixed bugs and implemented new features</li>
+                            <li>Learned agile development methodologies</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- ADD MORE EXPERIENCE ITEMS BY COPYING THE ABOVE BLOCK -->
+            </div>
+        </section>
+
+        <!-- ===== PROJECTS SECTION ===== -->
+        <section id="projects" class="mb-5 fade-in">
+            <h2 class="section-title display-6 fw-bold">
+                <i class="bi bi-code-slash me-2"></i>My Projects
+            </h2>
+            <div class="row g-4">
+                <!-- Project 1 - CUSTOMIZE THIS -->
+                <div class="col-md-6 col-lg-4">
+                    <!-- data-bs-target must match modal ID below -->
+                    <div class="card project-card custom-card" data-bs-toggle="modal" data-bs-target="#project1Modal">
+                        <!-- Project image -->
+                        <img src="https://via.placeholder.com/400x200/667eea/ffffff?text=E-Commerce+Platform" class="card-img-top" alt="Project 1">
+                        <div class="card-body">
+                            <!-- Project title -->
+                            <h3 class="h5 fw-bold mb-3">E-Commerce Platform</h3>
+                            <!-- Short description -->
+                            <p class="text-muted">A full-featured online shopping platform with payment integration</p>
+                            <!-- Technology tags -->
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="tag">React</span>
+                                <span class="tag">Node.js</span>
+                                <span class="tag">MongoDB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 - CUSTOMIZE THIS -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card custom-card" data-bs-toggle="modal" data-bs-target="#project2Modal">
+                        <img src="https://via.placeholder.com/400x200/764ba2/ffffff?text=AI+Chatbot" class="card-img-top" alt="Project 2">
+                        <div class="card-body">
+                            <h3 class="h5 fw-bold mb-3">AI-Powered Chatbot</h3>
+                            <p class="text-muted">Intelligent chatbot using natural language processing</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="tag">Python</span>
+                                <span class="tag">TensorFlow</span>
+                                <span class="tag">Flask</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 - CUSTOMIZE THIS -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card project-card custom-card" data-bs-toggle="modal" data-bs-target="#project3Modal">
+                        <img src="https://via.placeholder.com/400x200/f093fb/ffffff?text=Mobile+App" class="card-img-top" alt="Project 3">
+                        <div class="card-body">
+                            <h3 class="h5 fw-bold mb-3">Fitness Tracking App</h3>
+                            <p class="text-muted">Mobile app to track workouts and nutrition</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="tag">React Native</span>
+                                <span class="tag">Firebase</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ADD MORE PROJECT CARDS BY COPYING THE ABOVE BLOCK -->
+            </div>
+        </section>
+
+        <!-- ===== CERTIFICATES SECTION ===== -->
+        <section id="certificates" class="mb-5 fade-in">
+            <h2 class="section-title display-6 fw-bold">
+                <i class="bi bi-trophy-fill me-2"></i>Certificates & Achievements
+            </h2>
+            <div class="row g-4">
+                <!-- Certificate 1 - CUSTOMIZE THIS -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card certificate-card custom-card p-4">
+                        <!-- Certificate name -->
+                        <h3 class="h5 fw-bold mb-2">AWS Certified Developer</h3>
+                        <!-- Issuing organization -->
+                        <p class="text-muted mb-1">Amazon Web Services</p>
+                        <!-- Date issued -->
+                        <p class="mb-0"><small>Issued: Jan 2024</small></p>
+                    </div>
+                </div>
+                
+                <!-- Certificate 2 - CUSTOMIZE THIS -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card certificate-card custom-card p-4">
+                        <h3 class="h5 fw-bold mb-2">Full Stack Web Development</h3>
+                        <p class="text-muted mb-1">Coursera - Meta</p>
+                        <p class="mb-0"><small>Completed: Dec 2023</small></p>
+                    </div>
+                </div>
+                
+                <!-- Certificate 3 - CUSTOMIZE THIS -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card certificate-card custom-card p-4">
+                        <h3 class="h5 fw-bold mb-2">Python for Data Science</h3>
+                        <p class="text-muted mb-1">IBM</p>
+                        <p class="mb-0"><small>Completed: Sep 2023</small></p>
+                    </div>
+                </div>
+                
+                <!-- Certificate 4 - CUSTOMIZE THIS -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card certificate-card custom-card p-4">
+                        <h3 class="h5 fw-bold mb-2">Winner - Hackathon 2023</h3>
+                        <p class="text-muted mb-1">University Tech Fest</p>
+                        <p class="mb-0"><small>1st Place</small></p>
+                    </div>
+                </div>
+
+
+                <!-- Certificate 5 - CUSTOMIZE THIS -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card certificate-card custom-card p-4">
+                        <!-- Certificate name -->
+                        <h3 class="h5 fw-bold mb-2">AWS Certified Developer</h3>
+                        <!-- Issuing organization -->
+                        <p class="text-muted mb-1">Amazon Web Services</p>
+                        <!-- Date issued -->
+                        <p class="mb-0"><small>Issued: Jan 2024</small></p>
+                    </div>
+                </div>
+                
+                <!-- Certificate 6 - CUSTOMIZE THIS -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card certificate-card custom-card p-4">
+                        <h3 class="h5 fw-bold mb-2">Full Stack Web Development</h3>
+                        <p class="text-muted mb-1">Coursera - Meta</p>
+                        <p class="mb-0"><small>Completed: Dec 2023</small></p>
+                    </div>
+                </div>
+                
+                <!-- Certificate 7 - CUSTOMIZE THIS -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card certificate-card custom-card p-4">
+                        <h3 class="h5 fw-bold mb-2">Python for Data Science</h3>
+                        <p class="text-muted mb-1">IBM</p>
+                        <p class="mb-0"><small>Completed: Sep 2023</small></p>
+                    </div>
+                </div>
+                
+                <!-- Certificate 8 - CUSTOMIZE THIS -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card certificate-card custom-card p-4">
+                        <h3 class="h5 fw-bold mb-2">Winner - Hackathon 2023</h3>
+                        <p class="text-muted mb-1">University Tech Fest</p>
+                        <p class="mb-0"><small>1st Place</small></p>
+                    </div>
+                </div>
+                
+                <!-- ADD MORE CERTIFICATES BY COPYING THE ABOVE BLOCK -->
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== FOOTER WITH SOCIAL LINKS ===== -->
+    <footer class="py-5" id="contact">
+        <div class="container text-center">
+            <h3 class="mb-4">Let's Connect!</h3>
+            <!-- Social Media Links - CUSTOMIZE THESE URLs -->
+            <div class="d-flex justify-content-center gap-4 flex-wrap mb-4">
+                <!-- GitHub Link -->
+                <a href="https://github.com/yourusername" target="_blank" class="social-link" title="GitHub">
+                    <i class="bi bi-github"></i>
+                </a>
+                <!-- LinkedIn Link -->
+                <a href="https://linkedin.com/in/yourusername" target="_blank" class="social-link" title="LinkedIn">
+                    <i class="bi bi-linkedin"></i>
+                </a>
+                <!-- Medium Link -->
+                <a href="https://medium.com/@yourusername" target="_blank" class="social-link" title="Medium">
+                    <i class="bi bi-medium"></i>
+                </a>
+                <!-- Email Link -->
+                <a href="mailto:your.email@example.com" class="social-link" title="Email">
+                    <i class="bi bi-envelope-fill"></i>
+                </a>
+            </div>
+            <!-- Copyright text -->
+            <p class="text-muted">© 2025 Iresh Tharindu. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ===== PROJECT DETAIL MODALS (POPUPS) ===== -->
+    
+    <!-- Project 1 Modal - CUSTOMIZE THIS -->
+    <div class="modal fade" id="project1Modal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">E-Commerce Platform</h5>
+                    <!-- Close button -->
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Large project image -->
+                    <img src="https://via.placeholder.com/800x400/667eea/ffffff?text=E-Commerce+Platform" class="img-fluid rounded mb-4" alt="Project Detail">
+                    <!-- Project details -->
+                    <p><strong>Duration:</strong> Jan 2024 - Mar 2024</p>
+                    <p><strong>Technologies:</strong> React, Node.js, Express, MongoDB, Stripe API</p>
+                    <p><strong>Description:</strong> A comprehensive e-commerce platform with features including user authentication, product catalog, shopping cart, secure payment integration, order management, and admin dashboard.</p>
+                    <p><strong>Key Features:</strong></p>
+                    <ul>
+                        <li>User registration and authentication with JWT</li>
+                        <li>Product search and filtering</li>
+                        <li>Shopping cart and wishlist functionality</li>
+                        <li>Secure payment processing with Stripe</li>
+                        <li>Order tracking and history</li>
+                        <li>Admin panel for inventory management</li>
+                    </ul>
+                    <!-- Project links -->
+                    <div class="d-flex gap-3">
+                        <a href="https://github.com/yourusername/project1" class="btn btn-primary" target="_blank">
+                            <i class="bi bi-github me-2"></i>View on GitHub
+                        </a>
+                        <a href="https://project1-demo.com" class="btn btn-success" target="_blank">
+                            <i class="bi bi-box-arrow-up-right me-2"></i>Live Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project 2 Modal - CUSTOMIZE THIS -->
+    <div class="modal fade" id="project2Modal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">AI-Powered Chatbot</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://via.placeholder.com/800x400/764ba2/ffffff?text=AI+Chatbot" class="img-fluid rounded mb-4" alt="Project Detail">
+                    <p><strong>Duration:</strong> Sep 2023 - Dec 2023</p>
+                    <p><strong>Technologies:</strong> Python, TensorFlow, NLP, Flask, REST API</p>
+                    <p><strong>Description:</strong> An intelligent chatbot powered by machine learning that can understand and respond to user queries naturally using NLP.</p>
+                    <p><strong>Key Features:</strong></p>
+                    <ul>
+                        <li>Natural language understanding</li>
+                        <li>Context-aware conversations</li>
+                        <li>Multi-language support</li>
+                        <li>Intent classification and entity recognition</li>
+                        <li>Easy integration via REST API</li>
+                    </ul>
+                    <div class="d-flex gap-3">
+                        <a href="https://github.com/yourusername/project2" class="btn btn-primary" target="_blank">
+                            <i class="bi bi-github me-2"></i>View on GitHub
+                        </a>
+                        <a href="https://project2-demo.com" class="btn btn-success" target="_blank">
+                            <i class="bi bi-box-arrow-up-right me-2"></i>Live Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project 3 Modal - CUSTOMIZE THIS -->
+    <div class="modal fade" id="project3Modal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Fitness Tracking App</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://via.placeholder.com/800x400/f093fb/ffffff?text=Fitness+App" class="img-fluid rounded mb-4" alt="Project Detail">
+                    <p><strong>Duration:</strong> Jun 2023 - Aug 2023</p>
+                    <p><strong>Technologies:</strong> React Native, Firebase, Redux, Chart.js</p>
+                    <p><strong>Description:</strong> A cross-platform mobile application for tracking workouts, nutrition, and fitness goals with visual progress tracking.</p>
+                    <p><strong>Key Features:</strong></p>
+                    <ul>
+                        <li>Workout logging and history</li>
+                        <li>Calorie and nutrition tracking</li>
+                        <li>Goal setting and progress tracking</li>
+                        <li>Exercise library with instructions</li>
+                        <li>Visual progress charts and statistics</li>
+                        <li>Social features to share achievements</li>
+                    </ul>
+                    <div class="d-flex gap-3">
+                        <a href="https://github.com/yourusername/project3" class="btn btn-primary" target="_blank">
+                            <i class="bi bi-github me-2"></i>View on GitHub
+                        </a>
+                        <a href="https://project3-demo.com" class="btn btn-success" target="_blank">
+                            <i class="bi bi-box-arrow-up-right me-2"></i>Live Demo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ADD MORE PROJECT MODALS BY COPYING ONE OF THE ABOVE BLOCKS -->
+    <!-- Remember to change the ID (e.g., project4Modal) and update the data-bs-target in the project card -->
+
+    <!-- ===== BOOTSTRAP JAVASCRIPT ===== -->
+    <!-- Required for navbar toggle, modals, and other Bootstrap components -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- ===== CUSTOM JAVASCRIPT ===== -->
+    <script>
+        // Wait for page to fully load before running JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // ===== THEME TOGGLE FUNCTIONALITY =====
+            // Get references to theme toggle button and icon
+            const themeToggleBtn = document.getElementById('themeToggleBtn');
+            const themeIcon = document.getElementById('themeIcon');
+            const html = document.documentElement;
+
+            // Function to switch between light and dark themes
+            function toggleTheme() {
+                // Get current theme
+                const currentTheme = html.getAttribute('data-theme');
+                // Switch to opposite theme
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                // Apply new theme
+                html.setAttribute('data-theme', newTheme);
+                // Save theme preference in browser
+                localStorage.setItem('theme', newTheme);
+                
+                // Change icon based on theme
+                if (newTheme === 'dark') {
+                    // Show sun icon in dark mode
+                    themeIcon.classList.remove('bi-moon-stars-fill');
+                    themeIcon.classList.add('bi-sun-fill');
+                } else {
+                    // Show moon icon in light mode
+                    themeIcon.classList.remove('bi-sun-fill');
+                    themeIcon.classList.add('bi-moon-stars-fill');
+                }
+            }
+
+            // Add click event to theme toggle button
+            themeToggleBtn.addEventListener('click', toggleTheme);
+
+            // ===== LOAD SAVED THEME ON PAGE LOAD =====
+            // Check if user has a saved theme preference
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            html.setAttribute('data-theme', savedTheme);
+            
+            // Set correct icon for saved theme
+            if (savedTheme === 'dark') {
+                themeIcon.classList.remove('bi-moon-stars-fill');
+                themeIcon.classList.add('bi-sun-fill');
+            }
+
+            // ===== SCROLL ANIMATION =====
+            // Settings for when elements should appear
+            const observerOptions = {
+                threshold: 0.1,  // Element needs to be 10% visible
+                rootMargin: '0px 0px -50px 0px'  // Trigger slightly before element enters viewport
+            };
+
+            // Create observer to watch for elements entering viewport
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    // If element is visible, add 'show' class to trigger animation
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, observerOptions);
+
+            // Apply observer to all elements with 'fade-in' class
+            document.querySelectorAll('.fade-in').forEach(element => {
+                observer.observe(element);
+            });
+
+            // ===== ACTIVE NAV LINK ON SCROLL =====
+            // Update active menu item based on scroll position
+            window.addEventListener('scroll', () => {
+                let current = '';
+                // Get all sections on the page
+                const sections = document.querySelectorAll('section, .profile-section, footer');
+                
+                // Check which section is currently in view
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    // If we've scrolled past the section, it's the current one
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                // Update active class on nav links
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    // Remove active from all links
+                    link.classList.remove('active');
+                    // Add active to current section's link
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
